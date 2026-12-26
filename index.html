@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="TiimlineFX — Video editing, graphic design and VFX for brands and creators. Every frame has a purpose. Directed by Sumanth.R.">
+  <meta name="theme-color" content="#121214">
+  <title>TiimlineFX — Every frame has a purpose.</title>
+  <link rel="icon" type="image/svg+xml" href="assets/tiimlinefx-favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Jost:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- FIXED BACKGROUND: Real Custom Workstation PC running behind opaque smoked glass -->
+  <div class="pc-stage" aria-hidden="true">
+    <img id="pc-image" class="pc-image" src="assets/pc-chassis.jpg" alt="" width="1344" height="756" decoding="async" fetchpriority="high">
+    <canvas id="pc-canvas" class="pc-canvas"></canvas>
+    <div id="pc-glass" class="pc-glass" data-mode="smoked">
+      <div class="glass-edge-glint glass-edge-left"></div>
+      <div class="glass-edge-glint glass-edge-right"></div>
+    </div>
+  </div>
+
+  <!-- HEADER -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="brand-link" href="#top" aria-label="TiimlineFX Home">
+        <svg class="brand-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 72" width="180" height="36" role="img" aria-label="TiimlineFX — Edit Design VFX">
+          <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M24 14 L56 31 L20 47 Z" stroke="#F2EDE6" stroke-width="5"/>
+            <line x1="8" y1="47" x2="29" y2="47" stroke="#F2EDE6" stroke-width="5"/>
+            <line x1="29" y1="47" x2="62" y2="47" stroke="#E3C27E" stroke-width="5"/>
+          </g>
+          <text x="80" y="38" font-family="Jost, sans-serif" font-weight="600" font-size="33" letter-spacing="3.2" fill="#F2EDE6">TIIMLINE<tspan fill="#E3C27E">FX</tspan></text>
+          <text x="82" y="56" font-family="Inter, sans-serif" font-weight="400" font-size="11" letter-spacing="4.6" fill="#ACA79E">EDIT · DESIGN · VFX</text>
+        </svg>
+        <span class="suite-tag" title="Premiere Pro and After Effects Pipeline">Pr · Ae</span>
+      </a>
+
+      <nav class="site-nav" id="site-nav" aria-label="Primary navigation">
+        <ul class="nav-list">
+          <li><a href="#showreel">Showreel</a></li>
+          <li><a href="#work">Work</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+        <a class="btn btn-primary btn-sm nav-cta" href="#contact">Start a project</a>
+      </nav>
+
+      <div class="header-meta" aria-hidden="true">
+        <span class="tc-label">TC</span>
+        <span class="tc-value" id="header-tc">00:00:00:00</span>
+      </div>
+
+      <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Toggle menu">
+        <span class="menu-bar"></span>
+        <span class="menu-bar"></span>
+        <span class="menu-bar"></span>
+      </button>
+    </div>
+
+    <!-- Premiere Pro inspired scroll playhead bar -->
+    <div class="playhead-rail" aria-hidden="true">
+      <div class="playhead-fill" id="playhead-fill"></div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- 2. HERO -->
+    <section class="hero section" aria-labelledby="hero-title">
+      <div class="container hero-inner">
+        <div class="corner-hud" aria-hidden="true">
+          <span class="hud-chip"><span class="kf-diamond"></span>SEQ_01 · MASTER</span>
+          <span class="hud-chip hud-hide-xs">24.000 FPS</span>
+          <span class="hud-chip hud-hide-xs">PR / AE PIPELINE</span>
+        </div>
+
+        <h1 class="hero-title" id="hero-title">
+          Every frame has a <span class="gold-text">purpose.</span>
+        </h1>
+        <p class="hero-subtitle">
+          Video editing, graphic design and VFX for brands and creators.
+        </p>
+
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#showreel">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4 2.5L13 8L4 13.5V2.5Z"/></svg>
+            Watch showreel
+          </a>
+          <a class="btn btn-secondary" href="#contact">Start a project</a>
+        </div>
+
+        <div class="hero-spec-bar" aria-label="Editing suite workflow indicators">
+          <div class="spec-item">
+            <span class="spec-badge" aria-hidden="true">Pr</span>
+            <span class="spec-copy">Timeline Editing &amp; Color</span>
+          </div>
+          <span class="spec-divider" aria-hidden="true"></span>
+          <div class="spec-item">
+            <span class="spec-badge" aria-hidden="true">Ae</span>
+            <span class="spec-copy">Motion Graphics &amp; VFX</span>
+          </div>
+          <span class="spec-divider" aria-hidden="true"></span>
+          <div class="spec-item">
+            <span class="spec-badge" aria-hidden="true">Ps</span>
+            <span class="spec-copy">Brand &amp; Visual Design</span>
+          </div>
+        </div>
+
+        <a class="scroll-cue" href="#showreel" aria-label="Scroll to showreel">
+          <span class="scroll-cue-line" aria-hidden="true"></span>
+          <span>Scroll to run timeline</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- 3. SHOWREEL -->
+    <section class="section" id="showreel" aria-labelledby="showreel-title">
+      <div class="container">
+        <div class="section-head">
+          <div class="track-label" aria-hidden="true">
+            <span class="kf-diamond"></span>
+            <span>V1 · SHOWREEL</span>
+            <span class="track-sep">/</span>
+            <span>16:9 MASTER</span>
+          </div>
+          <h2 class="section-title" id="showreel-title">Showreel</h2>
+          <p class="section-lead">Click play to stream the showreel directly from YouTube. Videos load only when played.</p>
+        </div>
+
+        <div class="reel-frame">
+          <div class="reel-ruler" aria-hidden="true">
+            <span>00:00:00:00</span>
+            <span>00:00:15:00</span>
+            <span>00:00:30:00</span>
+            <span>00:00:45:00</span>
+            <span>00:01:00:00</span>
+          </div>
+          <div class="video-facade video-facade-lg" data-yt-id="TKMD-BXClLU" data-yt-title="TiimlineFX Showreel">
+            <img src="https://i.ytimg.com/vi/TKMD-BXClLU/hqdefault.jpg" alt="Thumbnail preview for TiimlineFX showreel on YouTube" loading="lazy" decoding="async" width="480" height="360">
+            <div class="video-scrim" aria-hidden="true"></div>
+            <button class="video-play-btn" type="button" aria-label="Play TiimlineFX showreel">
+              <span class="play-ring">
+                <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M8 5.5L19 12L8 18.5V5.5Z"/>
+                </svg>
+              </span>
+              <span class="play-caption">Play Showreel · YouTube</span>
+            </button>
+          </div>
+          <div class="reel-footer">
+            <span class="reel-meta">Source: <a href="https://youtube.com/@sammysvfx-m3o" target="_blank" rel="noopener noreferrer">youtube.com/@sammysvfx-m3o</a></span>
+            <span class="reel-meta-tag">AE · PR · HOUDINI</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. WORK -->
+    <section class="section" id="work" aria-labelledby="work-title">
+      <div class="container">
+        <div class="section-head section-head-row">
+          <div>
+            <div class="track-label" aria-hidden="true">
+              <span class="kf-diamond"></span>
+              <span>V2 · SELECTED WORK</span>
+              <span class="track-sep">/</span>
+              <span>6 CLIPS</span>
+            </div>
+            <h2 class="section-title" id="work-title">Work</h2>
+            <p class="section-lead">Six videos sourced directly from the TiimlineFX / SammysVFX YouTube channel.</p>
+          </div>
+
+          <div class="filter-bar" role="tablist" aria-label="Filter projects by category">
+            <button class="filter-btn is-active" type="button" role="tab" aria-selected="true" data-filter="all">All</button>
+            <button class="filter-btn" type="button" role="tab" aria-selected="false" data-filter="editing">Editing</button>
+            <button class="filter-btn" type="button" role="tab" aria-selected="false" data-filter="design">Design</button>
+            <button class="filter-btn" type="button" role="tab" aria-selected="false" data-filter="vfx">VFX</button>
+          </div>
+        </div>
+
+        <div class="work-grid" id="work-grid">
+          <!-- 1: VFX -->
+          <article class="work-card" data-category="vfx">
+            <div class="video-facade" data-yt-id="2pzPY-27XGk" data-yt-title="Bridge Demolition — VFX Simulation">
+              <img src="https://i.ytimg.com/vi/2pzPY-27XGk/hqdefault.jpg" alt="Bridge Demolition VFX simulation video thumbnail" loading="lazy" decoding="async" width="480" height="360">
+              <div class="video-scrim" aria-hidden="true"></div>
+              <button class="video-play-btn video-play-sm" type="button" aria-label="Play Bridge Demolition video">
+                <span class="play-ring play-ring-sm">
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M8 5.5L19 12L8 18.5V5.5Z"/></svg>
+                </span>
+              </button>
+            </div>
+            <div class="work-body">
+              <div class="work-meta">
+                <span class="work-tag">VFX</span>
+                <span class="work-code">FX_01</span>
+              </div>
+              <h3 class="work-title">Bridge Demolition</h3>
+              <p class="work-desc">Structural destruction simulation and dynamic collapse study.</p>
+            </div>
+          </article>
+
+          <!-- 2: VFX -->
+          <article class="work-card" data-category="vfx">
+            <div class="video-facade" data-yt-id="3G0jeY0Btgk" data-yt-title="RBD Destruction of a Cube using Houdini">
+              <img src="https://i.ytimg.com/vi/3G0jeY0Btgk/hqdefault.jpg" alt="RBD Destruction of a Cube using Houdini video thumbnail" loading="lazy" decoding="async" width="480" height="360">
+              <div class="video-scrim" aria-hidden="true"></div>
+              <button class="video-play-btn video-play-sm" type="button" aria-label="Play RBD Destruction of a Cube using Houdini">
+                <span class="play-ring play-ring-sm">
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M8 5.5L19 12L8 18.5V5.5Z"/></svg>
+                </span>
+              </button>
+            </div>
+            <div class="work-body">
+              <div class="work-meta">
+                <span class="work-tag">VFX</span>
+                <span class="work-code">FX_02</span>
+              </div>
+              <h3 class="work-title">Cube RBD Destruction</h3>
+              <p class="work-desc">Rigid-body fracture and impact simulation created in Houdini.</p>
+            </div>
+          </article>
+
+          <!-- 3: VFX -->
+          <article class="work-card" data-category="vfx">
+            <div class="video-facade" data-yt-id="nxzytn4oZE8" data-yt-title="Basic Fluid Simulation">
+              <img src="https://i.ytimg.com/vi/nxzytn4oZE8/hqdefault.jpg" alt="Basic fluid simulation video thumbnail" loading="lazy" decoding="async" width="480" height="360">
+              <div class="video-scrim" aria-hidden="true"></div>
+              <button class="video-play-btn video-play-sm" type="button" aria-label="Play Basic Fluid Simulation">
+                <span class="play-ring play-ring-sm">
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M8 5.5L19 12L8 18.5V5.5Z"/></svg>
+                </span>
+              </button>
+            </div>
+            <div class="work-body">
+              <div class="work-meta">
+                <span class="work-tag">VFX</span>
+                <span class="work-code">FX_03</span>
+              </div>
+              <h3 class="work-title">Basic Fluid Simulation</h3>
+              <p class="work-desc">Liquid motion behavior, splash timing, and mesh simulation pass.</p>
+            </div>
+          </article>
+
+          <!-- 4: Editing -->
+          <article class="work-card" data-category="editing">
+            <div class="video-facade" data-yt-id="S5pZZuSDyOA" data-yt-title="A Birthday Memory from My Fresher Year — Throwback Edit">
+              <img src="https://i.ytimg.com/vi/S5pZZuSDyOA/hqdefault.jpg" alt="Birthday memory throwback edit video thumbnail" loading="lazy" decoding="async" width="480" height="360">
+              <div class="video-scrim" aria-hidden="true"></div>
+              <button class="video-play-btn video-play-sm" type="button" aria-label="Play Birthday Memory Throwback Edit">
+                <span class="play-ring play-ring-sm">
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M8 5.5L19 12L8 18.5V5.5Z"/></svg>
+                </span>
+              </button>
+            </div>
+            <div class="work-body">
+              <div class="work-meta">
+                <span class="work-tag">Editing</span>
+                <span class="work-code">PR_01</span>
+              </div>
+              <h3 class="work-title">Birthday Memory Edit</h3>
+              <p class="work-desc">Narrative throwback edit focused on pacing, cuts, and mood.</p>
+            </div>
+          </article>
+
+          <!-- 5: Design -->
+          <article class="work-card" data-category="design">
+            <div class="video-facade" data-yt-id="q96qpk-7kJ0" data-yt-title="A Stop-Motion Experiment — Throwback">
+              <img src="https://i.ytimg.com/vi/q96qpk-7kJ0/hqdefault.jpg" alt="Stop-motion experiment video thumbnail" loading="lazy" decoding="async" width="480" height="360">
+              <div class="video-scrim" aria-hidden="true"></div>
+              <button class="video-play-btn video-play-sm" type="button" aria-label="Play Stop-Motion Experiment">
+                <span class="play-ring play-ring-sm">
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M8 5.5L19 12L8 18.5V5.5Z"/></svg>
+                </span>
+              </button>
+            </div>
+            <div class="work-body">
+              <div class="work-meta">
+                <span class="work-tag">Design</span>
+                <span class="work-code">DS_01</span>
+              </div>
+              <h3 class="work-title">Stop-Motion Experiment</h3>
+              <p class="work-desc">Frame-by-frame visual sequencing, composition, and timing study.</p>
+            </div>
+          </article>
+
+          <!-- 6: Design -->
+          <article class="work-card" data-category="design">
+            <div class="video-facade" data-yt-id="aei675OUDDA" data-yt-title="Mantra Render Study — Ball Hipnc">
+              <img src="https://i.ytimg.com/vi/aei675OUDDA/hqdefault.jpg" alt="Mantra render lighting study video thumbnail" loading="lazy" decoding="async" width="480" height="360">
+              <div class="video-scrim" aria-hidden="true"></div>
+              <button class="video-play-btn video-play-sm" type="button" aria-label="Play Mantra Render Study">
+                <span class="play-ring play-ring-sm">
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M8 5.5L19 12L8 18.5V5.5Z"/></svg>
+                </span>
+              </button>
+            </div>
+            <div class="work-body">
+              <div class="work-meta">
+                <span class="work-tag">Design</span>
+                <span class="work-code">DS_02</span>
+              </div>
+              <h3 class="work-title">Mantra Render Study</h3>
+              <p class="work-desc">3D shading, surface lighting, and lookdev render pass.</p>
+            </div>
+          </article>
+        </div>
+
+        <p class="work-archive-note">
+          More edits and Shorts available on
+          <a href="https://youtube.com/@sammysvfx-m3o" target="_blank" rel="noopener noreferrer">YouTube (@sammysvfx-m3o) &rarr;</a>
+        </p>
+      </div>
+    </section>
+
+    <!-- 5. SERVICES -->
+    <section class="section" id="services" aria-labelledby="services-title">
+      <div class="container">
+        <div class="section-head">
+          <div class="track-label" aria-hidden="true">
+            <span class="kf-diamond"></span>
+            <span>V3 · CAPABILITIES</span>
+            <span class="track-sep">/</span>
+            <span>EDIT · DESIGN · VFX</span>
+          </div>
+          <h2 class="section-title" id="services-title">Services</h2>
+        </div>
+
+        <div class="services-grid">
+          <article class="service-card">
+            <div class="service-head">
+              <span class="service-code">Pr</span>
+              <span class="service-index">01</span>
+            </div>
+            <h3 class="service-title">Video editing</h3>
+            <p class="service-desc">Reels, ads, YouTube and films.</p>
+            <div class="service-bar" aria-hidden="true"></div>
+          </article>
+
+          <article class="service-card">
+            <div class="service-head">
+              <span class="service-code">Ps · Ai</span>
+              <span class="service-index">02</span>
+            </div>
+            <h3 class="service-title">Graphic design</h3>
+            <p class="service-desc">Brand assets, posters and thumbnails.</p>
+            <div class="service-bar" aria-hidden="true"></div>
+          </article>
+
+          <article class="service-card">
+            <div class="service-head">
+              <span class="service-code">Ae · Hu</span>
+              <span class="service-index">03</span>
+            </div>
+            <h3 class="service-title">VFX and motion</h3>
+            <p class="service-desc">Compositing, 3D and motion graphics.</p>
+            <div class="service-bar" aria-hidden="true"></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. PROCESS -->
+    <section class="section" id="process" aria-labelledby="process-title">
+      <div class="container">
+        <div class="section-head">
+          <div class="track-label" aria-hidden="true">
+            <span class="kf-diamond"></span>
+            <span>A1 · WORKFLOW TIMELINE</span>
+            <span class="track-sep">/</span>
+            <span>4 MARKERS</span>
+          </div>
+          <h2 class="section-title" id="process-title">Process</h2>
+        </div>
+
+        <div class="timeline-track" id="timeline-track">
+          <div class="timeline-line" aria-hidden="true">
+            <div class="timeline-line-progress" id="process-progress"></div>
+          </div>
+          <ol class="process-list">
+            <li class="process-step">
+              <span class="step-marker" aria-hidden="true"></span>
+              <span class="step-num">01</span>
+              <h3 class="step-title">Brief</h3>
+              <p class="step-desc">Scope, references, goals, and timeline alignment.</p>
+            </li>
+            <li class="process-step">
+              <span class="step-marker" aria-hidden="true"></span>
+              <span class="step-num">02</span>
+              <h3 class="step-title">Edit</h3>
+              <p class="step-desc">Assembly, pacing, graphics, sound, and VFX passes.</p>
+            </li>
+            <li class="process-step">
+              <span class="step-marker" aria-hidden="true"></span>
+              <span class="step-num">03</span>
+              <h3 class="step-title">Review</h3>
+              <p class="step-desc">Timecoded feedback rounds and precise refinements.</p>
+            </li>
+            <li class="process-step">
+              <span class="step-marker" aria-hidden="true"></span>
+              <span class="step-num">04</span>
+              <h3 class="step-title">Deliver</h3>
+              <p class="step-desc">Final graded masters formatted for every platform.</p>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. ABOUT (LIGHT IVORY SECTION) -->
+    <section class="section section-ivory" id="about" aria-labelledby="about-title">
+      <div class="container about-grid">
+        <div class="about-brand-col">
+          <svg class="brand-logo-light" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 72" width="220" height="44" role="img" aria-label="TiimlineFX — Edit Design VFX">
+            <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M24 14 L56 31 L20 47 Z" stroke="#1C1C1E" stroke-width="5"/>
+              <line x1="8" y1="47" x2="29" y2="47" stroke="#1C1C1E" stroke-width="5"/>
+              <line x1="29" y1="47" x2="62" y2="47" stroke="#7A5416" stroke-width="5"/>
+            </g>
+            <text x="80" y="38" font-family="Jost, sans-serif" font-weight="600" font-size="33" letter-spacing="3.2" fill="#1C1C1E">TIIMLINE<tspan fill="#7A5416">FX</tspan></text>
+            <text x="82" y="56" font-family="Inter, sans-serif" font-weight="400" font-size="11" letter-spacing="4.6" fill="#4E4A44">EDIT · DESIGN · VFX</text>
+          </svg>
+          <p class="about-role">Sumanth.R · Editor · Designer · VFX Artist</p>
+          <a class="ivory-link" href="https://youtube.com/@sammysvfx-m3o" target="_blank" rel="noopener noreferrer">
+            Watch published work on YouTube &rarr;
+          </a>
+        </div>
+
+        <div class="about-copy-col">
+          <h2 class="about-title" id="about-title">
+            I’m Sumanth.R, the editor and designer behind TiimlineFX.
+          </h2>
+          <p class="about-text">
+            I combine deliberate cutting, graphic clarity, and visual effects to help brands and creators communicate cleanly across every frame.
+          </p>
+          <div class="tools-block" aria-label="Software tools">
+            <p class="tools-label">Production Pipeline</p>
+            <ul class="tools-list">
+              <li>Adobe Premiere Pro</li>
+              <li>After Effects</li>
+              <li>Photoshop</li>
+              <li>Illustrator</li>
+              <li>Autodesk Maya</li>
+              <li>Nuke</li>
+              <li>Houdini</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. CONTACT -->
+    <section class="section" id="contact" aria-labelledby="contact-title">
+      <div class="container contact-grid">
+        <div class="contact-info">
+          <div class="track-label" aria-hidden="true">
+            <span class="kf-diamond"></span>
+            <span>EXPORT · BRIEF</span>
+          </div>
+          <h2 class="section-title" id="contact-title">Start a project</h2>
+          <p class="section-lead">Share a brief about your video edit, design asset, or VFX shot. Reach out directly by phone or WhatsApp for quick turnarounds.</p>
+
+          <div class="contact-methods">
+            <a class="contact-row" href="tel:+917483580599">
+              <span class="contact-row-label">Call</span>
+              <span class="contact-row-value">+91 74835 80599</span>
+            </a>
+            <a class="contact-row" href="https://wa.me/917483580599" target="_blank" rel="noopener noreferrer">
+              <span class="contact-row-label">WhatsApp</span>
+              <span class="contact-row-value">Message on WhatsApp &rarr;</span>
+            </a>
+            <div class="contact-row contact-row-static">
+              <span class="contact-row-label">Email</span>
+              <span class="contact-row-value">[YOUR EMAIL]</span>
+            </div>
+          </div>
+        </div>
+
+        <form class="contact-form" id="contact-form" novalidate>
+          <div class="field">
+            <label for="name">Name</label>
+            <input id="name" name="name" type="text" placeholder="Your name" autocomplete="name" required>
+            <span class="field-error" id="err-name" role="alert"></span>
+          </div>
+
+          <div class="field">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" placeholder="you@example.com" autocomplete="email" required>
+            <span class="field-error" id="err-email" role="alert"></span>
+          </div>
+
+          <div class="field">
+            <label for="service">Service</label>
+            <select id="service" name="service" required>
+              <option value="">Select a service</option>
+              <option value="video-editing">Video editing</option>
+              <option value="graphic-design">Graphic design</option>
+              <option value="vfx-motion">VFX and motion</option>
+              <option value="full-package">Full package (Edit · Design · VFX)</option>
+            </select>
+            <span class="field-error" id="err-service" role="alert"></span>
+          </div>
+
+          <div class="field">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" rows="4" placeholder="Project details, format, and target delivery date..." required></textarea>
+            <span class="field-error" id="err-message" role="alert"></span>
+          </div>
+
+          <button class="btn btn-primary btn-block" type="submit">Send inquiry</button>
+          <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- 9. FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <svg class="brand-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 72" width="168" height="34" role="img" aria-label="TiimlineFX">
+          <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M24 14 L56 31 L20 47 Z" stroke="#F2EDE6" stroke-width="5"/>
+            <line x1="8" y1="47" x2="29" y2="47" stroke="#F2EDE6" stroke-width="5"/>
+            <line x1="29" y1="47" x2="62" y2="47" stroke="#E3C27E" stroke-width="5"/>
+          </g>
+          <text x="80" y="38" font-family="Jost, sans-serif" font-weight="600" font-size="33" letter-spacing="3.2" fill="#F2EDE6">TIIMLINE<tspan fill="#E3C27E">FX</tspan></text>
+          <text x="82" y="56" font-family="Inter, sans-serif" font-weight="400" font-size="11" letter-spacing="4.6" fill="#ACA79E">EDIT · DESIGN · VFX</text>
+        </svg>
+        <p class="footer-tagline">Every frame has a purpose.</p>
+      </div>
+
+      <div class="footer-links">
+        <a href="tel:+917483580599">+91 74835 80599</a>
+        <span class="footer-sep" aria-hidden="true">·</span>
+        <span>[YOUR EMAIL]</span>
+        <span class="footer-sep" aria-hidden="true">·</span>
+        <a href="https://youtube.com/@sammysvfx-m3o" target="_blank" rel="noopener noreferrer">YouTube</a>
+      </div>
+
+      <p class="footer-copy">&copy; 2026 TiimlineFX. Directed by Sumanth.R.</p>
+    </div>
+  </footer>
+
+  <!-- Subtle Workstation Telemetry & Smoked Glass Control Pill -->
+  <aside class="rig-hud" aria-label="Background PC status controls">
+    <div class="rig-metrics" aria-hidden="true">
+      <span class="rig-dot" id="rig-dot"></span>
+      <span class="rig-metric"><strong>FAN</strong> <span id="hud-rpm">920</span></span>
+      <span class="rig-metric hud-hide-xs"><strong>GPU</strong> <span id="hud-gpu">18</span>%</span>
+      <span class="rig-metric hud-hide-xs"><strong>CPU</strong> <span id="hud-temp">41</span>°C</span>
+    </div>
+    <div class="rig-controls">
+      <button class="rig-btn" id="glass-toggle" type="button" title="Toggle smoked glass opacity">Glass: Smoked</button>
+      <button class="rig-btn" id="motion-toggle" type="button" aria-pressed="false" title="Pause or resume background PC animation">Pause</button>
+    </div>
+  </aside>
+
+  <script src="script.js"></script>
+</body>
+</html>
