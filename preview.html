@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TiimlineFX — Laptop & Phone Live Preview</title>
+  <link rel="icon" type="image/svg+xml" href="assets/tiimlinefx-favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Jost:wght@600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --night: #121214;
+      --charcoal: #1C1C1E;
+      --line: #34343A;
+      --ivory: #F2EDE6;
+      --soft: #ACA79E;
+      --gold: #E3C27E;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--night);
+      color: var(--ivory);
+      font-family: 'Inter', system-ui, sans-serif;
+      padding: 20px;
+    }
+    header {
+      max-width: 1460px;
+      margin: 0 auto 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 14px;
+    }
+    h1 {
+      margin: 0;
+      font-family: 'Jost', sans-serif;
+      font-size: 1.35rem;
+      letter-spacing: 0.02em;
+    }
+    h1 span { color: var(--gold); }
+    p {
+      margin: 2px 0 0;
+      font-size: 0.85rem;
+      color: var(--soft);
+    }
+    a.open-full {
+      background: var(--gold);
+      color: var(--charcoal);
+      font-weight: 600;
+      font-size: 0.84rem;
+      text-decoration: none;
+      padding: 9px 16px;
+      border-radius: 4px;
+    }
+    .stage {
+      max-width: 1460px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 28px;
+      align-items: flex-start;
+      justify-content: center;
+    }
+    .device {
+      background: var(--charcoal);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 12px;
+    }
+    .device-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.72rem;
+      font-family: ui-monospace, Menlo, monospace;
+      color: var(--soft);
+      margin-bottom: 10px;
+      letter-spacing: 0.08em;
+    }
+    .device-label strong { color: var(--gold); }
+    .laptop-screen {
+      width: min(92vw, 920px);
+      height: 575px;
+      overflow: hidden;
+      border-radius: 6px;
+      border: 1px solid var(--line);
+      background: var(--night);
+    }
+    .laptop-screen iframe {
+      width: 1280px;
+      height: 800px;
+      border: 0;
+      transform-origin: top left;
+      transform: scale(0.71875);
+    }
+    .phone-frame {
+      border-radius: 28px;
+      padding: 14px 12px;
+    }
+    .phone-screen {
+      width: 340px;
+      height: 690px;
+      overflow: hidden;
+      border-radius: 18px;
+      border: 1px solid var(--line);
+      background: var(--night);
+    }
+    .phone-screen iframe {
+      width: 390px;
+      height: 792px;
+      border: 0;
+      transform-origin: top left;
+      transform: scale(0.8718);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Tiimline<span>FX</span> — Live Responsive Preview</h1>
+      <p>Scroll inside either frame to watch the custom liquid-cooled PC run behind smoked glass.</p>
+    </div>
+    <a class="open-full" href="index.html">Open full-screen site &rarr;</a>
+  </header>
+
+  <div class="stage">
+    <section class="device" aria-label="Laptop preview">
+      <div class="device-label">
+        <strong>LAPTOP VIEW</strong>
+        <span>1280 &times; 800</span>
+      </div>
+      <div class="laptop-screen">
+        <iframe src="index.html" title="TiimlineFX Laptop View"></iframe>
+      </div>
+    </section>
+
+    <section class="device phone-frame" aria-label="Phone preview">
+      <div class="device-label">
+        <strong>PHONE VIEW</strong>
+        <span>390 &times; 792</span>
+      </div>
+      <div class="phone-screen">
+        <iframe src="index.html" title="TiimlineFX Phone View"></iframe>
+      </div>
+    </section>
+  </div>
+</body>
+</html>
